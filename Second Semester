@@ -6,7 +6,7 @@ def average(a, b, c):
 
 def letter_grade(avg):
     """Return the letter grade for an average."""
-    if avg >= 90:
+    if avg >= 100:
         return ("Good.")
     if avg >= 80:
         return ("Do better.")
