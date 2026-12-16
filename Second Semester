@@ -1,0 +1,84 @@
+
+def average(a, b, c):
+    """Return the mean of three scores."""
+    return (a + b + c) / 3
+
+
+def letter_grade(avg):
+    """Return the letter grade for an average."""
+    if avg >= 90:
+        return ("Good.")
+    if avg >= 80:
+        return ("Do better.")
+    if avg >= 70:
+        return  ("F")
+    
+    
+
+
+
+def add_bonus(score, bonus=2.0):
+    """Return score plus bonus, capped at 100."""
+    return min(score + bonus, 100)
+
+
+def lowest_highest(a, b, c):
+    """Return the lowest and highest score as a tuple."""
+    return min(a, b, c), max(a, b, c)
+
+
+def get_grade(prompt):
+    while True:
+        try:
+            grade = float(input(prompt))
+
+            if 70 <= grade <= 100:
+                return grade
+            else:
+                print("Invalid grade! Please enter a grade between 70 and 100.")
+
+        except ValueError:
+            print("Invalid input! Please enter numbers only.")
+
+
+def main():
+    print("GRADE CALCULATOR")
+
+    while True:
+        # Get and validate grades individually
+        a = get_grade("\nEnter first grade: ")
+        b = get_grade("Enter second grade: ")
+        c = get_grade("Enter third grade: ")
+
+        # Calculate average
+        avg = average(a, b, c)
+        print(f"\nAverage   : {avg:.2f}")
+        print(f"Grade     : {letter_grade(avg)}")
+
+        # Calculate bonuses
+        curved = add_bonus(avg)
+        print(f"Curved    : {curved:.2f} ({letter_grade(curved)})")
+
+        extra = add_bonus(avg, bonus=10)
+        print(f"Bonus 10  : {extra:.2f} ({letter_grade(extra)})")
+
+        # Find lowest and highest grades
+        low, high = lowest_highest(a, b, c)
+        print(f"Range     : {low:g} to {high:g}")
+
+        # Ask if the user wants to encode again
+        while True:
+            again = input(
+                "\nDo you want to encode another set of grades? (yes/no): "
+            ).lower().strip()
+
+            if again in ("yes", "y"):
+                break
+            elif again in ("no", "n"):
+                print("\nThank you for using the Grade Calculator!")
+                return
+            else:
+                print("Invalid input! Please enter yes or no.")
+
+if __name__ == "__main__":
+    main()
