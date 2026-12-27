@@ -40,8 +40,8 @@ def main():
 
     print()
 
-    print("Juan Miguel Guillano's card")
-    print_id_card("Juan Miguel Guillano", "2026-741", "BSCS", 1)
+    print("Maria Santos's card")
+    print_id_card("Maria Santos", "2026-741", "BSCS", 1)
 
     print()
 
